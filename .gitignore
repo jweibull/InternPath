@@ -39,6 +39,11 @@ ScaffoldingReadMe.txt
 # dotenv environment variables file
 .env
 
+# Local SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
 # Others
 ~$*
 *~
@@ -49,6 +54,7 @@ CodeCoverage/
 
 # MSTest test Results
 [Tt]est[Rr]esult*/
+TestResults/
 [Bb]uild[Ll]og.*
 
 # NUnit

@@ -1,0 +1,20 @@
+@baseUrl = http://localhost:5089
+@lineA = 11111111-1111-1111-1111-111111111111
+@missing = 00000000-0000-0000-0000-000000000000
+
+### List projects
+GET {{baseUrl}}/projects
+
+### Create document for Line A
+POST {{baseUrl}}/projects/{{lineA}}/documents
+Content-Type: application/json
+
+{
+  "filename": "specs.pdf"
+}
+
+### Delete project with documents → 409
+DELETE {{baseUrl}}/projects/{{lineA}}
+
+### Missing project → 404
+GET {{baseUrl}}/projects/{{missing}}

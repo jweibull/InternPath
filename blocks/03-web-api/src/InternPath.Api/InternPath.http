@@ -1,0 +1,74 @@
+@baseUrl = http://localhost:5089
+@lineA = 11111111-1111-1111-1111-111111111111
+@missing = 00000000-0000-0000-0000-000000000000
+
+### List projects
+GET {{baseUrl}}/projects
+Accept: application/json
+
+### Get project
+GET {{baseUrl}}/projects/{{lineA}}
+Accept: application/json
+
+### Get missing project → 404
+GET {{baseUrl}}/projects/{{missing}}
+Accept: application/json
+
+### Create project
+POST {{baseUrl}}/projects
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Warehouse",
+  "description": "North site"
+}
+
+### Create project with empty name → 400
+POST {{baseUrl}}/projects
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": ""
+}
+
+### Duplicate project name → 409
+POST {{baseUrl}}/projects
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Line A"
+}
+
+### Update project
+PUT {{baseUrl}}/projects/{{lineA}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Line A",
+  "description": "Updated description"
+}
+
+### List documents
+GET {{baseUrl}}/projects/{{lineA}}/documents
+Accept: application/json
+
+### Create document
+POST {{baseUrl}}/projects/{{lineA}}/documents
+Content-Type: application/json
+Accept: application/json
+
+{
+  "filename": "specs.pdf"
+}
+
+### Delete project that still has documents → 409
+DELETE {{baseUrl}}/projects/{{lineA}}
+Accept: application/json
+
+### Delete missing document → 404
+DELETE {{baseUrl}}/documents/{{missing}}
+Accept: application/json
